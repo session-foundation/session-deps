@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Imported into libsodium's MSVC project (deps/libsodium.cmake) after its own property sheets and
+     source list. -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- The project fixes the C runtime per configuration; follow the consuming build's instead. -->
+  <ItemDefinitionGroup Condition="'$(SessionDepsRuntimeLibrary)' != ''">
+    <ClCompile>
+      <RuntimeLibrary>$(SessionDepsRuntimeLibrary)</RuntimeLibrary>
+    </ClCompile>
+  </ItemDefinitionGroup>
+
+  <!-- The project reaches the sources, include and object directories through
+       builds\msvc\vs2022\libsodium\..\..\..\..\, and CL.exe gets those paths as written.  That is
+       41 characters CL counts against MAX_PATH (260), which a deeply nested consumer build runs
+       out of.  Resolve them first, so the longest path is the source root plus 91 characters. -->
+  <PropertyGroup>
+    <RepoRoot>$([MSBuild]::NormalizeDirectory('$(RepoRoot)'))</RepoRoot>
+    <IntDir>$([MSBuild]::NormalizeDirectory('$(IntDir)'))</IntDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <_SessionDepsClCompile Include="@(ClCompile->'%(FullPath)')" />
+    <ClCompile Remove="@(ClCompile)" />
+    <ClCompile Include="@(_SessionDepsClCompile)" />
+    <_SessionDepsClCompile Remove="@(_SessionDepsClCompile)" />
+  </ItemGroup>
+</Project>

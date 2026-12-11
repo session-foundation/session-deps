@@ -43,7 +43,7 @@ if(MSVC)
           /p:Configuration=ReleaseLIB /p:Platform=${libsodium_platform} ${libsodium_toolset}
           "/p:OutDir=<SOURCE_DIR>/msvc-out/"
           "/p:SessionDepsRuntimeLibrary=${sessiondeps_msvc_runtime}"
-          "/p:ForceImportBeforeCppTargets=${CMAKE_CURRENT_LIST_DIR}/extra/libsodium-msvc-runtime.props"
+          "/p:ForceImportBeforeCppTargets=${CMAKE_CURRENT_LIST_DIR}/extra/libsodium-msvc.props"
         INSTALL_COMMAND
           ${CMAKE_COMMAND} -E make_directory ${SESSIONDEPS_DESTDIR}/lib
           COMMAND ${CMAKE_COMMAND} -E copy <SOURCE_DIR>/msvc-out/libsodium.lib
